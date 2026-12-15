@@ -8,10 +8,10 @@ uvicorn[standard]==0.36.1
 boto3==1.40.36
 
 # Templates
-jinja2==3.1.4
+jinja2==3.1.6
 
 # Imaging
-Pillow==11.3.0
+Pillow==13.0.0
 
 # Plotting
 matplotlib==3.9.3
