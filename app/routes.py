@@ -47,6 +47,10 @@ def _get_cesium_token():
 def get_config(branch):
     """Get the initial configuration file based on the requested branch."""
 
+    # branch comes from the URL: letters, digits, - and _ only, so it cannot leave CONFIG_DIR
+    if not branch.replace("-", "").replace("_", "").isalnum():
+        raise HTTPException(status_code=404, detail="Configuration not found")
+
     # Dynamically set CONFIG_DIR based on the branch
     if branch == "main":
         config_dir = CONFIG_DIR
@@ -61,7 +65,7 @@ def get_config(branch):
     if not os.path.isfile(file_path):
         raise HTTPException(
             status_code=404,
-            detail=f"Configuration file not found in {file_path}",
+            detail="Configuration not found",
         )
 
     # Read the JSON file
